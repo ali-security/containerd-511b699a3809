@@ -50,6 +50,8 @@ func ToGRPC(err error) error {
 		return status.Errorf(codes.NotFound, err.Error())
 	case IsAlreadyExists(err):
 		return status.Errorf(codes.AlreadyExists, err.Error())
+	case IsResourceExhausted(err):
+		return status.Errorf(codes.ResourceExhausted, err.Error())
 	case IsFailedPrecondition(err):
 		return status.Errorf(codes.FailedPrecondition, err.Error())
 	case IsUnavailable(err):
@@ -88,6 +90,8 @@ func FromGRPC(err error) error {
 		cls = ErrAlreadyExists
 	case codes.NotFound:
 		cls = ErrNotFound
+	case codes.ResourceExhausted:
+		cls = ErrResourceExhausted
 	case codes.Unavailable:
 		cls = ErrUnavailable
 	case codes.FailedPrecondition:

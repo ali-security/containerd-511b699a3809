@@ -49,6 +49,11 @@ func TestGRPCRoundTrip(t *testing.T) {
 			str:   "test test test: failed precondition",
 		},
 		{
+			input: fmt.Errorf("too many descriptors: %w", ErrResourceExhausted),
+			cause: ErrResourceExhausted,
+			str:   "too many descriptors: resource exhausted",
+		},
+		{
 			input: status.Errorf(codes.Unavailable, "should be not available"),
 			cause: ErrUnavailable,
 			str:   "should be not available: unavailable",
